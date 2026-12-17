@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --surface: #FFFFFF;
+  --border-color: #E2E8F0;
+  
+  --primary: #0284C7;
+  --primary-hover: #0369A1;
+  --secondary: #0F766E;
+  --text-muted: #475569;
+
+  /* Status Colors */
+  --status-diterima-fg: #D97706;
+  --status-diterima-bg: #FEF3C7;
+  
+  --status-dicuci-fg: #0284C7;
+  --status-dicuci-bg: #E0F2FE;
+
+  --status-selesai-fg: #16A34A;
+  --status-selesai-bg: #DCFCE7;
+
+  --status-diakhiri-fg: #475569;
+  --status-diakhiri-bg: #F1F5F9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --font-sans: var(--font-geist-sans), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), JetBrains Mono, monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hairline border & subtle elevation */
+.card-doppelrand {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+.subtle-elevation {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+}
+
+/* Thermal Printer 58mm Styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #thermal-receipt, #thermal-receipt * {
+    visibility: visible;
+  }
+  #thermal-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm !important;
+    max-width: 58mm !important;
+    padding: 2mm !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: var(--font-geist-mono), monospace !important;
+  }
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+}
+
